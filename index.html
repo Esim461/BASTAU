@@ -1,0 +1,507 @@
+<!doctype html>
+<html lang="kk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4fbfc">
+  <title>Мектебіміздің ұстаздары</title>
+
+  <style>
+    :root {
+      --ink: #f3f7ff;
+      --muted: #a9b8d0;
+      --cyan: #55d7cf;
+      --teal: #72dfd0;
+      --paper: #111827;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      overflow-x: hidden;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", system-ui, Arial, sans-serif;
+    }
+
+    .page {
+      padding: clamp(28px, 7vw, 88px) 0 54px;
+    }
+
+    .intro {
+      width: min(1120px, 90%);
+      margin: 0 auto 34px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      margin: 0 0 14px;
+      color: var(--teal);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 25px;
+      height: 2px;
+      background: var(--cyan);
+    }
+
+    h1 {
+      max-width: 750px;
+      margin: 0;
+      font-size: clamp(32px, 5vw, 60px);
+      line-height: 1.03;
+      letter-spacing: -0.045em;
+    }
+
+    .subtitle {
+      max-width: 590px;
+      margin: 16px 0 0;
+      color: var(--muted);
+      font-size: clamp(15px, 1.8vw, 18px);
+      line-height: 1.65;
+    }
+
+    .marquee {
+      position: relative;
+      width: 100%;
+      overflow: hidden;
+      padding: 12px 0 22px;
+    }
+
+    .marquee::before,
+    .marquee::after {
+      content: "";
+      z-index: 2;
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: clamp(26px, 8vw, 130px);
+      pointer-events: none;
+    }
+
+    .marquee::before {
+      left: 0;
+      background: linear-gradient(90deg, var(--paper), transparent);
+    }
+
+    .marquee::after {
+      right: 0;
+      background: linear-gradient(270deg, var(--paper), transparent);
+    }
+
+    .track {
+      display: flex;
+      width: max-content;
+      animation: scroll 38s linear infinite;
+    }
+
+    .marquee:hover .track {
+      animation-play-state: paused;
+    }
+
+    .group {
+      display: flex;
+      flex: none;
+      gap: 22px;
+      padding-right: 22px;
+    }
+
+    .person {
+      position: relative;
+      width: clamp(220px, 25vw, 310px);
+      height: clamp(300px, 34vw, 400px);
+      flex: none;
+      overflow: hidden;
+      border-radius: 25px;
+      background: linear-gradient(145deg, #dff8f4, #dff5fc 55%, #c9f0ef);
+      box-shadow: 0 18px 45px #14576815;
+      isolation: isolate;
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    /* Курсор апарғанда карточка көтеріледі */
+    .person:hover {
+      z-index: 3;
+      transform: translateY(-12px) scale(1.025);
+      box-shadow: 0 28px 55px #087f8340, 0 0 0 3px var(--cyan);
+    }
+
+    .person::before {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      top: -75px;
+      right: -55px;
+      width: 230px;
+      height: 230px;
+      border: 22px solid #18c5bd;
+      border-radius: 45% 55% 60% 40%;
+      opacity: 0.75;
+      transform: rotate(-28deg);
+    }
+
+    .person::after {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      bottom: 35px;
+      left: -82px;
+      width: 165px;
+      height: 165px;
+      border: 18px solid #13aebc;
+      border-radius: 50%;
+      opacity: 0.55;
+    }
+
+    .person img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 28%;
+      mix-blend-mode: multiply;
+      transition: transform 0.55s cubic-bezier(0.2, 0.75, 0.25, 1),
+                  filter 0.35s ease;
+    }
+
+    /* Курсор апарғанда фото үлкейеді */
+    .person:hover img {
+      transform: scale(1.08);
+      filter: saturate(1.12);
+    }
+
+    .label {
+      position: absolute;
+      right: 14px;
+      bottom: 14px;
+      left: 14px;
+      padding: 13px 16px;
+      border: 1px solid #ffffffc9;
+      border-radius: 16px;
+      background: #ffffffdf;
+      backdrop-filter: blur(8px);
+      box-shadow: 0 7px 20px #124b5510;
+      transition: transform 0.35s ease, background 0.35s ease;
+    }
+
+    .person:hover .label {
+      transform: translateY(-3px);
+      background: #ffffffef;
+    }
+
+    .name {
+      margin: 0;
+      color: #174653;
+      font-size: 17px;
+      font-weight: 750;
+    }
+
+    .role {
+      margin: 4px 0 0;
+      color: #6d8990;
+      font-size: 12px;
+    }
+
+    .note {
+      width: min(1120px, 90%);
+      margin: 17px auto 0;
+      color: #a9b8d0;
+      font-size: 13px;
+    }
+
+    @keyframes scroll {
+      from {
+        transform: translateX(0);
+      }
+
+      to {
+        transform: translateX(-50%);
+      }
+    }
+
+    @media (max-width: 600px) {
+      .group {
+        gap: 14px;
+        padding-right: 14px;
+      }
+
+      .person {
+        width: 220px;
+        height: 300px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .track {
+        animation: none;
+      }
+
+      .person,
+      .person img,
+      .label {
+        transition: none;
+      }
+    }
+    .logo {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.logo {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 60vh;
+}
+.bastau-logo {
+    animation: logoIntro 1.8s ease-out forwards;
+    opacity: 0;
+    transform-origin: center;
+    filter: drop-shadow(0 10px 25px rgba(0, 180, 200, 0.2));
+}
+
+@keyframes logoIntro {
+    0% {
+        opacity: 0;
+        transform: scale(0.3) rotate(-20deg);
+        filter: blur(15px);
+    }
+
+    60% {
+        opacity: 1;
+        transform: scale(1.1) rotate(5deg);
+        filter: blur(0);
+    }
+
+    100% {
+        opacity: 1;
+        transform: scale(1) rotate(0deg);
+        filter: drop-shadow(0 10px 25px rgba(0, 180, 200, 0.2));
+    }
+}
+.bastau-logo {
+    animation:
+        logoIntro 1.8s ease-out forwards,
+        floating 3s ease-in-out 1.8s infinite;
+}
+
+@keyframes floating {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-12px);
+    }
+
+}
+
+
+  </style>
+  <style>
+    .logo{min-height:34vh}.bastau-logo{width:min(320px,72vw);height:min(320px,72vw);object-fit:contain}
+    .home-motion-section{width:min(1120px,90%);min-height:380px;margin:64px auto 20px;padding:clamp(24px,5vw,58px);display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:20px;overflow:hidden;border:1px solid #303a49;border-radius:10px;background:#1b2635}
+    .home-motion-copy{position:relative;z-index:1;opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}.home-motion-copy.is-visible{opacity:1;transform:translateY(0)}
+    .home-motion-kicker{color:#8bb6d3;font-size:10px;font-weight:700;letter-spacing:.16em}.home-motion-copy h2{margin:13px 0;color:#f3f6f8;font-size:clamp(30px,4.7vw,52px);font-weight:600;line-height:1.12;letter-spacing:-.035em}.home-motion-copy h2 em{color:#7ec0df;font-style:normal}.home-motion-copy p{max-width:440px;margin:0 0 22px;color:#aab7c6;font-size:14px;line-height:1.7}
+    .home-motion-actions{display:flex;align-items:center;gap:18px;flex-wrap:wrap}.home-portal-link{display:inline-block;padding:12px 18px;border:1px solid #4785aa;border-radius:7px;background:#287fb3;color:#fff;text-decoration:none;font-size:13px;font-weight:600;transition:background .2s,border-color .2s}.home-portal-link:hover{border-color:#65a8cf;background:#3292c9}.home-secondary-link{color:#b8c5d1;text-decoration:none;font-size:12px}.home-secondary-link:hover{color:#8dc7e4}
+    .home-orbit-art{position:relative;width:min(100%,370px);aspect-ratio:1;margin:0 auto;opacity:0;transform:scale(.93);transition:opacity .8s ease .15s,transform .8s ease .15s}.home-orbit-art.is-visible{opacity:1;transform:scale(1)}.orbit-ring{position:absolute;inset:8%;border:1px solid #5c87a557;border-radius:50%;animation:orbit-spin 34s linear infinite}.orbit-ring.ring-two{inset:19%;border-color:#6ac4d36b;animation-duration:26s;animation-direction:reverse}.orbit-ring.ring-three{inset:31%;border-color:#7b9eb34d;animation-duration:42s}.orbit-core{position:absolute;inset:39%;display:grid;place-content:center;text-align:center;border:1px solid #5c9ac15c;border-radius:50%;background:#202f40;color:#d8edf7;font-size:34px;font-weight:700;box-shadow:0 0 42px #5aa9c51c}.orbit-core small{color:#9db8ca;font-size:8px;letter-spacing:.18em}.orbit-tag{position:absolute;padding:5px 8px;border:1px solid #435b70;border-radius:5px;background:#202e3e;color:#bfd6e5;font-size:8px;font-weight:700;letter-spacing:.1em;white-space:nowrap}.ring-one .tag-a{top:12%;left:3%}.ring-one .tag-b{right:-7%;bottom:25%}.ring-two .tag-c{top:4%;right:11%}.ring-three .tag-d{bottom:0;left:18%}.orbit-dot{position:absolute;width:8px;height:8px;border:2px solid #b6e2ee;border-radius:50%;background:#6bb7d3;box-shadow:0 0 10px #6bb7d377}.ring-one .orbit-dot{top:21%;right:13%}.ring-two .orbit-dot{bottom:13%;left:9%}.ring-three .orbit-dot{top:2%;left:40%}
+    .home-directions-section{width:min(1120px,90%);margin:54px auto 12px}.home-directions-heading{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;margin-bottom:16px}.home-directions-heading h2{margin:6px 0 0;color:#f3f6f8;font-size:clamp(23px,3.3vw,32px);font-weight:600}.home-directions-heading p{margin:5px 0 0;color:#aab7c6;font-size:12px}.home-directions-kicker{color:#8bb6d3;font-size:10px;font-weight:700;letter-spacing:.14em}.home-direction-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.home-direction-card{display:grid;gap:7px;min-height:116px;padding:15px;border:1px solid #303a49;border-radius:8px;background:#1b2635;text-decoration:none;opacity:0;transform:translateY(12px);transition:opacity .55s,transform .55s,border-color .2s,background .2s}.home-direction-card.is-visible{opacity:1;transform:translateY(0)}.home-direction-card:hover{border-color:#5688a8;background:#202e40}.home-direction-card>span{color:#83b6d5;font-size:9px;font-weight:700;letter-spacing:.12em}.home-direction-card>b{color:#f0f4f7;font-size:15px;font-weight:600}.home-direction-card>small{color:#aab7c6;font-size:11px}
+    .home-directions-heading>div[data-reveal]{opacity:0;transform:translateY(12px);transition:opacity .6s ease,transform .6s ease}.home-directions-heading>div[data-reveal].is-visible{opacity:1;transform:translateY(0)}.home-directions-heading h2{position:relative;display:table;padding-bottom:7px}.home-directions-heading h2::after{content:"";position:absolute;left:0;bottom:0;width:0;height:2px;border-radius:2px;background:#79bfe0;transition:width .75s ease .18s}.home-directions-heading>div.is-visible h2::after{width:64px}
+    @keyframes orbit-spin{to{transform:rotate(360deg)}}
+    @media(max-width:760px){.home-motion-section{grid-template-columns:1fr;margin-top:42px}.home-orbit-art{width:min(78vw,300px);margin-top:5px}.home-motion-copy h2{font-size:clamp(30px,8vw,44px)}}
+    @media(max-width:760px){.home-directions-heading{align-items:flex-start;flex-direction:column}.home-direction-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:480px){.home-direction-grid{grid-template-columns:1fr}.home-motion-section{padding:22px}.home-motion-actions{align-items:flex-start;flex-direction:column;gap:12px}}
+    @media(prefers-reduced-motion:reduce){.orbit-ring{animation:none}.home-motion-copy,.home-orbit-art,.home-direction-card,.home-directions-heading>div[data-reveal]{transition:none;opacity:1;transform:none}.home-directions-heading h2::after{width:64px;transition:none}}
+    .home-motion-section{border-radius:16px}.home-direction-card{border-radius:12px}.home-portal-link{border-radius:10px;min-height:44px;padding:13px 18px}.home-secondary-link{display:inline-flex;align-items:center;min-height:40px;padding:7px 2px}.orbit-tag{border-radius:8px}
+  </style>
+</head>
+<body>
+<div style="width: 100%; text-align: center; margin-top: 35px;">
+    <h1 style="
+        font-size: clamp(34px, 5vw, 52px);
+        font-weight: 700;
+        letter-spacing: 1px;
+        color: #119db5;
+        margin: 0;
+        font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", system-ui, Arial, sans-serif;
+    ">
+        BASTAU МЕКТЕБІ
+    </h1>
+</div>
+  <main class="page">
+    <header class="intro">
+    <div class="logo">
+    <div style="text-align: center;">
+    <img
+        src="C:\Users\User\Downloads\Bastau.jpg"
+        alt="Bastau Logo"
+        width="400"
+        height="400"
+        class="bastau-logo"
+    >
+</div>
+</div>
+      <p class="eyebrow">Bastau</p>
+      <h1>Білімге жол ашатын ұстаздар</h1>
+   
+    </header>
+
+    <section class="marquee" aria-label="Мектеп ұстаздарының фотосуреттері">
+      <div class="track">
+
+        <!-- Бірінші топ -->
+        <div class="group">
+          <article class="person">
+            <img src="C:\Users\User\Downloads\Meirambek.png" alt="Мейрамбек ұстаз">
+            <div class="label">
+              <p class="name">Мейрамбек</p>
+              <p class="role">Ұстаз</p>
+            </div>
+          </article>
+
+          <article class="person">
+            <img src="C:\Users\User\Downloads\Damys.png" alt="Дамыс ұстаз">
+            <div class="label">
+              <p class="name">Дамыс</p>
+              <p class="role">Ұстаз</p>
+            </div>
+          </article>
+
+          <article class="person">
+            <img src="C:\Users\User\Downloads\Nadyr.png" alt="Надір ұстаз">
+            <div class="label">
+              <p class="name">Надыржан</p>
+              <p class="role">Ұстаз</p>
+            </div>
+          </article>
+
+          <article class="person">
+            <img src="C:\Users\User\Downloads\Arulan.png" alt="Аружан ұстаз">
+            <div class="label">
+              <p class="name">Аружан</p>
+              <p class="role">Ұстаз</p>
+            </div>
+          </article>
+
+          <article class="person">
+            <img src="C:\Users\User\Downloads\Nurila.png" alt="Нұрила ұстаз">
+            <div class="label">
+              <p class="name">Нұрила</p>
+              <p class="role">Ұстаз</p>
+            </div>
+          </article>
+
+          <article class="person">
+            <img src="C:\Users\User\Downloads\Tyngyjbai.png" alt="Тұңғышбай ұстаз">
+            <div class="label">
+              <p class="name">Тұңғышбай</p>
+              <p class="role">Ұстаз</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="group" aria-hidden="true">
+          <article class="person">
+            <img src="C:\Users\User\Downloads\Meirambek.png" alt="">
+            <div class="label">
+              <p class="name">Мейрамбек</p>
+              <p class="role">Ұстаз</p>
+            </div>
+          </article>
+
+          <article class="person">
+            <img src="C:\Users\User\Downloads\Damys.png" alt="">
+            <div class="label">
+              <p class="name">Дамыс</p>
+              <p class="role">Ұстаз</p>
+            </div>
+          </article>
+
+          <article class="person">
+            <img src="C:\Users\User\Downloads\Nadyr.png" alt="">
+            <div class="label">
+              <p class="name">Нәдір</p>
+              <p class="role">Ұстаз</p>
+            </div>
+          </article>
+
+          <article class="person">
+            <img src="C:\Users\User\Downloads\Arulan.png" alt="">
+            <div class="label">
+              <p class="name">Арулан</p>
+              <p class="role">Ұстаз</p>
+            </div>
+          </article>
+
+          <article class="person">
+            <img src="C:\Users\User\Downloads\Nurila.png" alt="">
+            <div class="label">
+              <p class="name">Нұрила</p>
+              <p class="role">Ұстаз</p>
+            </div>
+          </article>
+
+          <article class="person">
+            <img src="C:\Users\User\Downloads\Tyngyjbai.png" alt="">
+            <div class="label">
+              <p class="name">Тыңғыбай</p>
+              <p class="role">Ұстаз</p>
+            </div>
+          </article>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="home-motion-section" aria-label="Bastau оқу кеңістігі">
+      <div class="home-motion-copy" data-reveal>
+        <span class="home-motion-kicker">BASTAU МЕКТЕБІ · ОҚУ КЕҢІСТІГІ</span>
+        <h2>Үйрен. Ізден.<br><em>Болашаққа қадам бас.</em></h2>
+        <p>Өзіңе сай пәндерді таңдап, сабақтарың мен тапсырмаларыңды бір жерден аш.</p>
+        <div class="home-motion-actions"><a class="home-portal-link" href="portal.html">Оқу порталына өту <span aria-hidden="true">→</span></a><a class="home-secondary-link" href="#directions">Пән бағыттарын көру ↓</a></div>
+      </div>
+      <div class="home-orbit-art" data-reveal aria-hidden="true">
+        <div class="orbit-ring ring-one"><span class="orbit-tag tag-a">БІЛІМ</span><span class="orbit-tag tag-b">ІЗДЕНІС</span><i class="orbit-dot"></i></div>
+        <div class="orbit-ring ring-two"><span class="orbit-tag tag-c">ДАМУ</span><i class="orbit-dot"></i></div>
+        <div class="orbit-ring ring-three"><span class="orbit-tag tag-d">БОЛАШАҚ</span><i class="orbit-dot"></i></div>
+        <div class="orbit-core">B<small>BASTAU</small></div>
+      </div>
+    </section>
+
+    <section class="home-directions-section" id="directions" aria-label="Пән бағыттары">
+      <div class="home-directions-heading"><div data-reveal><span class="home-directions-kicker">ОҚУ БАҒЫТТАРЫ</span><h2>Өзіңе сай бағытты таңда</h2><p>Әр пән тобында өз мұғалімдерінің сабақтары бар.</p></div><a class="home-secondary-link" href="portal.html">Порталға кіру →</a></div>
+      <div class="home-direction-grid">
+        <a class="home-direction-card" data-reveal href="portal.html"><span>01 · ИНФОРМАТИКА</span><b>Инфо / мат</b><small>Тұңғышбай · Надыр</small></a>
+        <a class="home-direction-card" data-reveal href="portal.html"><span>02 · ГЕОГРАФИЯ</span><b>Гео / мат</b><small>Аружан · Надыр</small></a>
+        <a class="home-direction-card" data-reveal href="portal.html"><span>03 · ФИЗИКА</span><b>Физ / мат</b><small>Нұрила · Надыр</small></a>
+        <a class="home-direction-card" data-reveal href="portal.html"><span>04 · ТАРИХ</span><b>ДЖТ / құқық</b><small>Келдібек · Акерке</small></a>
+        <a class="home-direction-card" data-reveal href="portal.html"><span>05 · ШЫҒАРМАШЫЛЫҚ</span><b>Шығармашылық</b><small>Жадыра</small></a>
+        <a class="home-direction-card" data-reveal href="portal.html"><span>06 · МАТЕМАТИКА</span><b>Математика</b><small>Надыр</small></a>
+      </div>
+    </section>
+
+  </main>
+<script>
+  (() => {
+    const items = document.querySelectorAll('[data-reveal]');
+    if (!('IntersectionObserver' in window)) { items.forEach(item => item.classList.add('is-visible')); return; }
+    const observer = new IntersectionObserver(entries => entries.forEach(entry => {
+      if (entry.isIntersecting) { entry.target.classList.add('is-visible'); observer.unobserve(entry.target); }
+    }), { threshold: 0.18 });
+    items.forEach(item => observer.observe(item));
+  })();
+</script>
+</body>
+</html>
+
